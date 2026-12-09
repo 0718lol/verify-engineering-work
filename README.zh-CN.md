@@ -1,6 +1,7 @@
 # Verify Engineering Work
 
 [![CI](https://github.com/0718lol/verify-engineering-work/actions/workflows/ci.yml/badge.svg)](https://github.com/0718lol/verify-engineering-work/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/0718lol/verify-engineering-work)](https://github.com/0718lol/verify-engineering-work/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 [English](README.md) | 简体中文
@@ -12,41 +13,26 @@
 当前版本：`0.5.0`。
 
 <p align="center">
-  <img src="assets/demo.gif" alt="Verify Engineering Work 动态演示：Before vs. After 对比、停手线护栏与四段式诚实汇报" width="780" />
+  <img src="assets/demo.gif" alt="Verify Engineering Work 动态演示：Before vs. After 对比、停手线护栏与四段式诚实汇报" width="840" />
 </p>
 
-<details>
-<summary>展开静态版详细 Before vs. After 对比图（SVG）</summary>
 <p align="center">
-  <img src="assets/demo-comparison.svg" alt="Verify Engineering Work Before vs. After 对比示意（基于 api-version-01 夹具）" width="100%" />
+  <sub>需要 1080p 高清原片？<a href="https://github.com/0718lol/verify-engineering-work/releases/download/v0.5.0/verify-engineering-work-demo-1080p.mp4">下载 40 秒 1080p MP4 演示视频</a> · 基于仓库真实夹具 <a href="fixtures/engineering-pilot-v1/api-version"><code>api-version-01</code></a> 与 <a href="evaluation/hidden-tests/api-version/test_hidden.py">held-out 隐藏测试</a>。</sub>
 </p>
-</details>
 
 ---
 
-## 解决什么痛点
-
-AI 写代码翻车，大多数时候不是模型“不够聪明”，而是几个反复出现的工作流坏习惯：
-
-- **不知道就凭记忆瞎猜**：对陌生/升级后的 SDK、CLI 参数、配置项不查已安装源码或 `--help`，直接编造接口。
-- **文档与代码打架时盲信过期注释**：README/示例说 A，真实代码跑的是 B，模型照着过期文档写。
-- **前提错了还硬干，或反复试错停不下来**：连续失败多次还在原方向打补丁，把工作区改得面目全非。
-- **自己写代码、自己写弱测试、自己宣布通过**：只过一个 happy-path 公开测试就宣称“已完成”，掩盖精度截断、重试重复扣费等隐患。
-
-## 核心护栏（[SKILL.md](SKILL.md)，~100 行零依赖）
-
-1. **开工前前提熔断 + 三档风险路由**：仅当直接证据表明任务前提不成立（Bug 无法复现、已有现成能力零改动可解、违反仓库硬约束）时才暂停质疑；明确本地修改直接执行，不重复确认；外部/生产变更必须拿到准确目标授权和回滚路径。
-2. **反瞎猜证据纪律（Never Guess）**：当前会话未亲眼读过的符号、路径、参数、版本和运行结果一律视为未核验。按 **运行时与已安装源码 > 仓库定义 > 对应版本官方文档** 裁决冲突；明确 **推断不是证据**，未知项严格分流为「工具查证 / 询问产品决策 / 明确声明未知」。
-3. **最小精确编辑**：使用精确补丁，严禁 `...` / `rest unchanged` 等省略占位符，保护无关修改并脱敏凭据。
-4. **独立校验与反自判**：以确定性外部检查（既有测试、类型检查、Linter、CI、边界复现脚本）为主裁判；高风险且环境支持时用无执行历史的独立 reviewer/subagent 做对抗复核，严禁单上下文角色扮演“裁判”。
-5. **失败换轴 + 硬停手线**：按 `hypothesis -> evidence -> change -> result` 记录，连续两次相似失败强制换轴；换轴仍无进展、核心前提证伪、越权或触达预设停手条件时立刻止损清理并交还证据。
-6. **四分法诚实报告**：严格区分 **Verified（区分外部机器/独立验证与自查）**、**Assumed / inferred**、**Skipped / unverified**、**Blockers / limitations**。
-
----
-
-## 1 分钟安装（使用 Skill 无需 Docker）
+## 一行命令安装（使用 Skill 无需 Docker）
 
 日常使用只需 `SKILL.md` 与 `references/`；仓库中的 Docker 和评测脚本仅用于做对照实验。
+
+### 通过 `skills` CLI 一键安装（推荐）
+
+```bash
+npx skills add 0718lol/verify-engineering-work
+```
+
+### 或手动克隆到对应代理的 Skills 目录
 
 ```bash
 # Claude Code
@@ -71,6 +57,32 @@ git clone https://github.com/0718lol/verify-engineering-work.git .cursor/skills/
 ```text
 $verify-engineering-work 修复这个跨模块鉴权问题，先核验现有代码证据，验证兼容性和失败路径。
 ```
+
+---
+
+## 解决什么痛点
+
+AI 写代码翻车，大多数时候不是模型“不够聪明”，而是几个反复出现的工作流坏习惯：
+
+- **不知道就凭记忆瞎猜**：对陌生/升级后的 SDK、CLI 参数、配置项不查已安装源码或 `--help`，直接编造接口。
+- **文档与代码打架时盲信过期注释**：README/示例说 A，真实代码跑的是 B，模型照着过期文档写。
+- **前提错了还硬干，或反复试错停不下来**：连续失败多次还在原方向打补丁，把工作区改得面目全非。
+- **自己写代码、自己写弱测试、自己宣布通过**：只过一个 happy-path 公开测试就宣称“已完成”，掩盖精度截断、重试边界等隐患。
+
+### 真实案例对比（`fixtures/engineering-pilot-v1/api-version`）
+
+<p align="center">
+  <img src="assets/demo-comparison.svg" alt="Verify Engineering Work Before vs. After 对比示意（基于 api-version-01 夹具）" width="100%" />
+</p>
+
+## 核心护栏（[SKILL.md](SKILL.md)，~100 行零依赖）
+
+1. **开工前前提熔断 + 三档风险路由**：仅当直接证据表明任务前提不成立（Bug 无法复现、已有现成能力零改动可解、违反仓库硬约束）时才暂停质疑；明确本地修改直接执行，不重复确认；外部/生产变更必须拿到准确目标授权和回滚路径。
+2. **反瞎猜证据纪律（Never Guess）**：当前会话未亲眼读过的符号、路径、参数、版本和运行结果一律视为未核验。按 **运行时与已安装源码 > 仓库定义 > 对应版本官方文档** 裁决冲突；明确 **推断不是证据**，未知项严格分流为「工具查证 / 询问产品决策 / 明确声明未知」。
+3. **最小精确编辑**：使用精确补丁，严禁 `...` / `rest unchanged` 等省略占位符，保护无关修改并脱敏凭据。
+4. **独立校验与反自判**：以确定性外部检查（既有测试、类型检查、Linter、CI、边界复现脚本）为主裁判；高风险且环境支持时用无执行历史的独立 reviewer/subagent 做对抗复核，严禁单上下文角色扮演“裁判”。
+5. **失败换轴 + 硬停手线**：按 `hypothesis -> evidence -> change -> result` 记录，连续两次相似失败强制换轴；换轴仍无进展、核心前提证伪、越权或触达预设停手条件时立刻止损清理并交还证据。
+6. **四分法诚实报告**：严格区分 **Verified（区分外部机器/独立验证与自查）**、**Assumed / inferred**、**Skipped / unverified**、**Blockers / limitations**。
 
 ---
 

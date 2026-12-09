@@ -1,6 +1,7 @@
 # Verify Engineering Work
 
 [![CI](https://github.com/0718lol/verify-engineering-work/actions/workflows/ci.yml/badge.svg)](https://github.com/0718lol/verify-engineering-work/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/0718lol/verify-engineering-work)](https://github.com/0718lol/verify-engineering-work/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 English | [简体中文](README.zh-CN.md)
@@ -12,46 +13,26 @@ English | [简体中文](README.zh-CN.md)
 Current version: `0.5.0`.
 
 <p align="center">
-  <img src="assets/demo.gif" alt="Verify Engineering Work animated walkthrough: Before vs. After on api-version-01, hard stop line, and 4-part honest receipt" width="780" />
+  <img src="assets/demo.gif" alt="Verify Engineering Work animated walkthrough: Before vs. After on api-version-01, hard stop line, and 4-part honest receipt" width="840" />
 </p>
 
-<details>
-<summary>View detailed static Before vs. After architecture diagram (SVG)</summary>
 <p align="center">
-  <img src="assets/demo-comparison.svg" alt="Verify Engineering Work Before vs. After comparison on the api-version-01 fixture" width="100%" />
+  <sub>Prefer crisp 1080p video? <a href="https://github.com/0718lol/verify-engineering-work/releases/download/v0.5.0/verify-engineering-work-demo-1080p.mp4">Download the 40s 1080p MP4 walkthrough</a> · Based on the real <a href="fixtures/engineering-pilot-v1/api-version"><code>api-version-01</code> fixture</a> and <a href="evaluation/hidden-tests/api-version/test_hidden.py">held-out hidden test</a>.</sub>
 </p>
-</details>
 
 ---
 
-## Why This Exists
-
-Most failures in AI-assisted coding aren't "model intelligence" limits — they're predictable workflow failures:
-
-- **Guessing unfamiliar or upgraded APIs** from stale training memory instead of inspecting installed source, lockfiles, or `--help` output.
-- **Conflicting docs/examples** where comments say A while installed code does B — and the agent silently picks A.
-- **Rushing past broken premises** (patching a non-existent bug or reinventing something already in the repo) or nagging on routine local edits.
-- **Failure loops with no stop line** — burning context and mangling a working tree after repeated failed patches.
-- **Self-grading bias** — writing a happy-path patch, passing one weak public test, and declaring `"All tests pass, ready to ship!"`.
-
-## What the Skill Enforces
-
-Read the full runtime skill in [SKILL.md](SKILL.md) (~100 lines, zero dependencies):
-
-1. **Fast premise check & risk scaling** — Only pauses to challenge a task when direct evidence shows the premise is broken; routes local work into `Low / Medium / High` without seeking duplicate confirmation on normal local edits, while requiring explicit target authorization + rollback before external or production mutations.
-2. **Evidence discipline (never guess)** — Any symbol, file path, flag, API signature, or runtime behavior not observed in the current session is unverified. Enforces authority order (**direct runtime & installed source > repo definitions > version-matched official docs**), flags source conflicts, treats inference as **not evidence**, and routes unknowns cleanly into *look up* / *ask product decision* / *abstain explicitly*.
-3. **Minimal, intact edits** — Exact patches, no omission placeholders (`...`, `rest unchanged`), preserves unrelated changes, redacts secrets.
-4. **Independent checks & anti-self-grading** — Treats deterministic external checks (existing suites, typecheckers, linters, CI, discriminating boundary tests) as the primary judge; supports isolated reviewer delegation on high-risk changes and explicitly bans fake single-context role-playing.
-5. **Failure-loop axis change + hard stop line** — Tracks `hypothesis -> evidence -> change -> result`; forces an axis change after two materially similar failures and stops cleanly if a changed axis still stalls, a premise is disproven, or scope/authority is exceeded.
-6. **4-part honest reporting** — Strictly separates **Verified** (machine/independent vs. self-checked), **Assumed / inferred**, **Skipped / unverified**, and **Blockers / limitations**.
-
----
-
-## Install (1 Minute — No Docker Needed)
+## Install (1 Command — No Docker Needed)
 
 You only need `SKILL.md` and `references/` to use the Skill. The Docker/evaluation scripts in this repository are strictly for benchmarking.
 
-### Clone directly into your agent's skills directory
+### Quick install via `skills` CLI (recommended)
+
+```bash
+npx skills add 0718lol/verify-engineering-work
+```
+
+### Or clone directly into your agent's skills directory
 
 ```bash
 # Claude Code
@@ -80,6 +61,35 @@ $verify-engineering-work Upgrade our payment adapter to the bundled SDK, verify 
 ```text
 $verify-engineering-work 修复这个跨模块鉴权问题，先核验现有代码证据，验证兼容性和失败路径。
 ```
+
+---
+
+## Why This Exists
+
+Most failures in AI-assisted coding aren't "model intelligence" limits — they're predictable workflow failures:
+
+- **Guessing unfamiliar or upgraded APIs** from stale training memory instead of inspecting installed source, lockfiles, or `--help` output.
+- **Conflicting docs/examples** where comments say A while installed code does B — and the agent silently picks A.
+- **Rushing past broken premises** (patching a non-existent bug or reinventing something already in the repo) or nagging on routine local edits.
+- **Failure loops with no stop line** — burning context and mangling a working tree after repeated failed patches.
+- **Self-grading bias** — writing a happy-path patch, passing one weak public test, and declaring `"All tests pass, ready to ship!"`.
+
+### Concrete Walkthrough (`fixtures/engineering-pilot-v1/api-version`)
+
+<p align="center">
+  <img src="assets/demo-comparison.svg" alt="Verify Engineering Work Before vs. After comparison on the api-version-01 fixture" width="100%" />
+</p>
+
+## What the Skill Enforces
+
+Read the full runtime skill in [SKILL.md](SKILL.md) (~100 lines, zero dependencies):
+
+1. **Fast premise check & risk scaling** — Only pauses to challenge a task when direct evidence shows the premise is broken; routes local work into `Low / Medium / High` without seeking duplicate confirmation on normal local edits, while requiring explicit target authorization + rollback before external or production mutations.
+2. **Evidence discipline (never guess)** — Any symbol, file path, flag, API signature, or runtime behavior not observed in the current session is unverified. Enforces authority order (**direct runtime & installed source > repo definitions > version-matched official docs**), flags source conflicts, treats inference as **not evidence**, and routes unknowns cleanly into *look up* / *ask product decision* / *abstain explicitly*.
+3. **Minimal, intact edits** — Exact patches, no omission placeholders (`...`, `rest unchanged`), preserves unrelated changes, redacts secrets.
+4. **Independent checks & anti-self-grading** — Treats deterministic external checks (existing suites, typecheckers, linters, CI, discriminating boundary tests) as the primary judge; supports isolated reviewer delegation on high-risk changes and explicitly bans fake single-context role-playing.
+5. **Failure-loop axis change + hard stop line** — Tracks `hypothesis -> evidence -> change -> result`; forces an axis change after two materially similar failures and stops cleanly if a changed axis still stalls, a premise is disproven, or scope/authority is exceeded.
+6. **4-part honest reporting** — Strictly separates **Verified** (machine/independent vs. self-checked), **Assumed / inferred**, **Skipped / unverified**, and **Blockers / limitations**.
 
 ---
 
