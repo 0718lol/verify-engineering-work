@@ -12,8 +12,15 @@ English | [简体中文](README.zh-CN.md)
 Current version: `0.5.0`.
 
 <p align="center">
+  <img src="assets/demo.gif" alt="Verify Engineering Work animated walkthrough: Before vs. After on api-version-01, hard stop line, and 4-part honest receipt" width="780" />
+</p>
+
+<details>
+<summary>View detailed static Before vs. After architecture diagram (SVG)</summary>
+<p align="center">
   <img src="assets/demo-comparison.svg" alt="Verify Engineering Work Before vs. After comparison on the api-version-01 fixture" width="100%" />
 </p>
+</details>
 
 ---
 

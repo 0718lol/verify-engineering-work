@@ -12,8 +12,15 @@
 当前版本：`0.5.0`。
 
 <p align="center">
+  <img src="assets/demo.gif" alt="Verify Engineering Work 动态演示：Before vs. After 对比、停手线护栏与四段式诚实汇报" width="780" />
+</p>
+
+<details>
+<summary>展开静态版详细 Before vs. After 对比图（SVG）</summary>
+<p align="center">
   <img src="assets/demo-comparison.svg" alt="Verify Engineering Work Before vs. After 对比示意（基于 api-version-01 夹具）" width="100%" />
 </p>
+</details>
 
 ---
 
